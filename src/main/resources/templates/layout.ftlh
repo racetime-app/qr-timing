@@ -60,8 +60,10 @@
   description meta description for search engines; only the landing page is meant to be found
 -->
 <#macro page title width="narrow" link="" linkText="" footer=msg("footer.service") description="">
+<#-- The language picked by LanguageResolver. Of its languages, Arabic and Hebrew are written right to left. -->
+<#local locale = springMacroRequestContext.locale>
 <!doctype html>
-<html lang="en">
+<html lang="${locale.toLanguageTag()}" dir="${["ar", "he"]?seq_contains(locale.language)?then("rtl", "ltr")}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

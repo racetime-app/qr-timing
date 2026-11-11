@@ -51,7 +51,10 @@ Each API call and how its answers are handled is described in [docs/racetime-api
 | Errors: wrong PIN, unknown bib, out-of-date code, missed checkpoint, ... | | [`error.ftlh`](src/main/resources/templates/error.ftlh) |
 
 Every page works on phones and on desktop screens. All texts are in
-[`messages.properties`](src/main/resources/messages.properties).
+[`messages.properties`](src/main/resources/messages.properties), and the `messages_<locale>.properties` files next
+to it translate them into the 36 other languages of the RaceTime app. The pages follow the phone's language
+(`Accept-Language`, see [`LanguageResolver`](src/main/java/app/racetime/qrtiming/web/LanguageResolver.java)) and
+fall back to English.
 
 ## Run it locally
 

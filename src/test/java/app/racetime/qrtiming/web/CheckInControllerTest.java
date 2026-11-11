@@ -78,6 +78,34 @@ class CheckInControllerTest {
     }
 
     @Test
+    void speaksTheBrowsersLanguage() throws Exception {
+        givenCheckpoint(WINDMILL);
+
+        mvc.perform(get(URL).header("Accept-Language", "eu, de-AT;q=0.8"))
+                .andExpect(content().string(allOf(
+                        containsString("<html lang=\"de\" dir=\"ltr\">"),
+                        not(containsString("Bib number")))));
+    }
+
+    @Test
+    void runsRightToLeftInArabic() throws Exception {
+        givenCheckpoint(WINDMILL);
+
+        mvc.perform(get(URL).header("Accept-Language", "ar-EG"))
+                .andExpect(content().string(containsString("<html lang=\"ar\" dir=\"rtl\">")));
+    }
+
+    @Test
+    void speaksEnglishWithoutAcceptLanguage() throws Exception {
+        givenCheckpoint(WINDMILL);
+
+        mvc.perform(get(URL))
+                .andExpect(content().string(allOf(
+                        containsString("<html lang=\"en\" dir=\"ltr\">"),
+                        containsString("Bib number"))));
+    }
+
+    @Test
     void showsFinish() throws Exception {
         givenCheckpoint(FINISH);
 
