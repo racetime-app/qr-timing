@@ -21,7 +21,7 @@
 
     <groupId>app.racetime</groupId>
     <artifactId>qr-timing</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.1-SNAPSHOT</version>
     <name>RaceTime QR Timing</name>
     <description>Self check-in for RaceTime events: athletes scan a checkpoint QR code and enter their bib number.</description>
 
