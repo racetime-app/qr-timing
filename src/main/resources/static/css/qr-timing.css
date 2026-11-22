@@ -41,7 +41,6 @@
 
   /* Form fields */
   --color-input-border: #6B8777;
-  --color-placeholder: #8AA095;
   --color-focus-ring: #86D3A0;
 
   /* Errors */
@@ -503,10 +502,6 @@ button:focus-visible {
 
 .field__input--pin {
   letter-spacing: 0.3em;
-}
-
-.field__input::placeholder {
-  color: var(--color-placeholder);
 }
 
 .field__input:focus {

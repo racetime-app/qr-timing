@@ -48,7 +48,7 @@
     <div class="field">
       <label class="field__label" for="bib">${msg("checkin.bib.label")}</label>
       <input class="field__input" id="bib" name="bib" type="text" inputmode="numeric" pattern="[0-9]*"
-             maxlength="9" autocomplete="off" placeholder="214" required value="${form.bib!}"
+             maxlength="9" autocomplete="off" required value="${form.bib!}"
              aria-describedby="bib-hint<#if bibError?has_content> bib-error</#if>"
              <#if bibError?has_content>aria-invalid="true"</#if>>
       <#if bibError?has_content><p class="field__error" id="bib-error">${bibError}</p></#if>
@@ -59,7 +59,7 @@
       <label class="field__label" for="pin">${msg("checkin.pin.label")}</label>
       <#-- The PIN is never sent back to the browser, so it has to be typed again after a problem. -->
       <input class="field__input field__input--pin" id="pin" name="pin" type="password" inputmode="numeric"
-             pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="••••"
+             pattern="[0-9]*" maxlength="12" autocomplete="off"
              aria-describedby="pin-hint<#if pinError?has_content> pin-error</#if>"
              <#if pinError?has_content>aria-invalid="true"</#if>>
       <#if pinError?has_content><p class="field__error" id="pin-error">${pinError}</p></#if>

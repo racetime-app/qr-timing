@@ -66,7 +66,9 @@ class CheckInControllerTest {
                         containsString("Windmill turn"),
                         containsString("action=\"/c/event-1/cp-1\""),
                         containsString("name=\"bib\""),
-                        containsString("name=\"pin\""))));
+                        containsString("name=\"pin\""),
+                        // Sample values in empty fields were taken for real ones; the fields start empty.
+                        not(containsString("placeholder=")))));
     }
 
     @Test
